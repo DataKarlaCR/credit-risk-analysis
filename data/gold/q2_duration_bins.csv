@@ -1,0 +1,5 @@
+quartile,min_duration,max_duration,total,defaults,default_rate_pct
+1,4,12,250,48.0,19.2
+2,12,18,250,65.0,26.0
+3,18,24,250,79.0,31.6
+4,24,72,250,108.0,43.2

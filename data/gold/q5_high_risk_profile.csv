@@ -1,0 +1,11 @@
+age_group,job,purpose,savings_status,total,default_rate_pct
+18-25,unskilled resident,new car,< 100 DM,7,85.71
+18-25,skilled employee,new car,< 100 DM,10,80.0
+18-25,skilled employee,business,< 100 DM,5,80.0
+36-50,skilled employee,business,< 100 DM,8,75.0
+18-25,skilled employee,radio/tv,100-500 DM,6,66.67
+26-35,skilled employee,education,< 100 DM,8,62.5
+26-35,skilled employee,new car,no savings account / unknown,8,62.5
+36-50,management / highly qualified,furniture/equipment,< 100 DM,5,60.0
+26-35,management / highly qualified,new car,< 100 DM,7,57.14
+26-35,skilled employee,new car,< 100 DM,28,50.0
