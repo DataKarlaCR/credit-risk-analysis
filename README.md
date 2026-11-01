@@ -33,12 +33,6 @@ data/
 | **Q4** | ¿Qué perfil de cuentas bancarias caracteriza al cliente de mayor riesgo? | Poco ahorro (`< 100 DM`) + cuenta corriente en negativo = 52.05% de default (n=219) | Chi-cuadrado (univariado y combinado) |
 | **Q5** | ¿Qué combinación de factores describe al cliente de mayor riesgo? | 26-35 años, empleado calificado, crédito para auto nuevo, ahorro < 100 DM → 50% de default (n=28) | Prueba binomial exacta contra el baseline del portafolio |
 
-## Por qué este proyecto no usa Machine Learning
-
-La ausencia de modelos predictivos (Random Forest, Gradient Boosting, etc.) es una decisión de alcance, no una limitación de tiempo o de skill. Este proyecto está diseñado para demostrar las competencias que un **Data Analyst Jr** aporta en un equipo de riesgo crediticio — SQL analítico, segmentación, pruebas de significancia y comunicación ejecutiva — no las de un Data Scientist.
-
-Un gerente de riesgo de crédito en un banco no necesita que un analista Jr le entregue un modelo de ML sin supervisión; necesita SQL confiable, KPIs correctos y un dashboard que no induzca a error. Ese es el problema real que este proyecto resuelve, y es también la razón detrás de cada corrección documentada en este repo (medidas DAX recalculadas sobre la tabla base en vez de sobre agregados, validación de nulos silenciosos tras `pd.cut`, umbral de `HAVING` ajustado para evitar resultados vacíos): cada una existe porque un número incorrecto en un dashboard de riesgo es un error costoso, no un detalle cosmético.
-
 ## Disciplina metodológica aplicada
 
 - **Verificación de tamaño de muestra** antes de interpretar cualquier tasa — se descartan o marcan como orientativas las combinaciones con n insuficiente (n<30 como estándar del proyecto; n<15 explícitamente señalado como no confiable en Q5).
