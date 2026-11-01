@@ -1,0 +1,27 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["german_credit_clean","q1_default_by_purpose","q2_amount_bins","q2_amount_duration_by_risk","q2_duration_bins","q3_default_by_age_job","q4_account_profile","q5_high_risk_profile","Ruta datos"]
+
+ref table german_credit_clean
+ref table q1_default_by_purpose
+ref table q2_amount_bins
+ref table q2_amount_duration_by_risk
+ref table q2_duration_bins
+ref table q3_default_by_age_job
+ref table q4_account_profile
+ref table q5_high_risk_profile
+ref table _Measures
+
+ref cultureInfo es-ES
+

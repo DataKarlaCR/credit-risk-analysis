@@ -1,0 +1,59 @@
+table q1_default_by_purpose
+	isHidden
+	lineageTag: 68f2789a-c184-4f6d-98ca-d191191bff0a
+
+	column purpose
+		dataType: string
+		lineageTag: bcc8f28d-a46c-4c8d-82f3-d4952d723af7
+		summarizeBy: none
+		sourceColumn: purpose
+
+		annotation SummarizationSetBy = Automatic
+
+	column total
+		dataType: int64
+		formatString: 0
+		lineageTag: ee676395-78aa-4380-8cba-8cfa419d70bf
+		summarizeBy: sum
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+	column defaults
+		dataType: int64
+		formatString: 0
+		lineageTag: ba5ed574-2614-47fc-b23a-b2605b308a11
+		summarizeBy: sum
+		sourceColumn: defaults
+
+		annotation SummarizationSetBy = Automatic
+
+	column default_rate_pct
+		dataType: decimal
+		formatString: 0.00"%"
+		lineageTag: fc41a0ac-62b1-41eb-9f96-9100690d1156
+		summarizeBy: none
+		sourceColumn: default_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition q1_default_by_purpose = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(
+				        File.Contents(#"Ruta datos" & "\gold\q1_default_by_purpose.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    PreTipos = Table.TransformColumnTypes(Encabezados, {{"defaults", type number}}, "en-US"),
+				    DefaultsEntero = Table.TransformColumns(PreTipos, {{"defaults", Int64.From, Int64.Type}}),
+				    Tipos = Table.TransformColumnTypes(DefaultsEntero, {
+				        {"purpose", type text},
+				        {"total", Int64.Type},
+				        {"default_rate_pct", Currency.Type}
+				        }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

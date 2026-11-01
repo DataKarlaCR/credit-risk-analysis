@@ -1,0 +1,75 @@
+table q5_high_risk_profile
+	isHidden
+	lineageTag: 767cdb96-0240-441d-a2ec-93f7d8043efd
+
+	column age_group
+		dataType: string
+		lineageTag: ceed6e37-4987-4f3f-b696-ca98b90f608e
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column job
+		dataType: string
+		lineageTag: a453f828-4c50-4077-bfcf-3be3dd15320a
+		summarizeBy: none
+		sourceColumn: job
+
+		annotation SummarizationSetBy = Automatic
+
+	column purpose
+		dataType: string
+		lineageTag: e7e3770c-e547-4fbf-b9b5-49491f67fe9d
+		summarizeBy: none
+		sourceColumn: purpose
+
+		annotation SummarizationSetBy = Automatic
+
+	column savings_status
+		dataType: string
+		lineageTag: 0298dd46-b162-422d-b56f-f6ccc42e130b
+		summarizeBy: none
+		sourceColumn: savings_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column total
+		dataType: int64
+		formatString: 0
+		lineageTag: 784c5f1f-a48b-4a10-aeda-6970da0b783d
+		summarizeBy: sum
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+	column default_rate_pct
+		dataType: decimal
+		formatString: 0.00"%"
+		lineageTag: 7a6836e6-69c8-439f-870f-7c432b5829e7
+		summarizeBy: none
+		sourceColumn: default_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition q5_high_risk_profile = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(
+				        File.Contents(#"Ruta datos" & "\gold\q5_high_risk_profile.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"age_group", type text},
+				        {"job", type text},
+				        {"purpose", type text},
+				        {"savings_status", type text},
+				        {"total", Int64.Type},
+				        {"default_rate_pct", Currency.Type}
+				        }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

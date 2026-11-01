@@ -1,0 +1,371 @@
+table german_credit_clean
+	lineageTag: c9a14999-d244-4df9-b6c4-cb9e4ef45e1a
+
+	column checking_status
+		dataType: string
+		lineageTag: 19b55cb7-8266-4e39-b15f-cd566ee056e9
+		summarizeBy: none
+		sourceColumn: checking_status
+		sortByColumn: checking_status_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration
+		dataType: int64
+		formatString: 0
+		lineageTag: a78f3cfb-530c-4b93-bfd6-8a70229dc010
+		summarizeBy: sum
+		sourceColumn: duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_history
+		dataType: string
+		lineageTag: 4b424384-b929-4f01-abaa-27e354cfc41c
+		summarizeBy: none
+		sourceColumn: credit_history
+
+		annotation SummarizationSetBy = Automatic
+
+	column purpose
+		dataType: string
+		lineageTag: d53523a7-dbe0-4650-8953-6b8265fc4743
+		summarizeBy: none
+		sourceColumn: purpose
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_amount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 137b53ff-31a0-4c86-a74e-257d92ff3858
+		summarizeBy: sum
+		sourceColumn: credit_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column savings_status
+		dataType: string
+		lineageTag: f0175ced-9121-4ab1-ba70-2afa58ecc450
+		summarizeBy: none
+		sourceColumn: savings_status
+		sortByColumn: savings_status_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column employment
+		dataType: string
+		lineageTag: c3409666-3511-4aab-928b-1b25fee69963
+		summarizeBy: none
+		sourceColumn: employment
+		sortByColumn: employment_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column installment_commitment
+		dataType: int64
+		formatString: 0
+		lineageTag: 216ec56a-465d-469d-88d4-963b7b0616fb
+		summarizeBy: none
+		sourceColumn: installment_commitment
+
+		annotation SummarizationSetBy = Automatic
+
+	column personal_status
+		dataType: string
+		lineageTag: 5dfd40da-ed56-4e74-b9ee-b5f2028ad03b
+		summarizeBy: none
+		sourceColumn: personal_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_parties
+		dataType: string
+		lineageTag: 46d22112-31d4-4801-85aa-b723ddfd7af2
+		summarizeBy: none
+		sourceColumn: other_parties
+
+		annotation SummarizationSetBy = Automatic
+
+	column residence_since
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d9b42ee-5b49-4c58-a24e-8ea8bec85413
+		summarizeBy: none
+		sourceColumn: residence_since
+
+		annotation SummarizationSetBy = Automatic
+
+	column property_magnitude
+		dataType: string
+		lineageTag: d92fc2ab-1d4b-474d-80fb-807cb0a4f505
+		summarizeBy: none
+		sourceColumn: property_magnitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a926965-a11f-4d1e-979a-b7b4243b6602
+		summarizeBy: none
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_payment_plans
+		dataType: string
+		lineageTag: 1e271a47-288d-4869-bd5e-0cc43f97aebc
+		summarizeBy: none
+		sourceColumn: other_payment_plans
+
+		annotation SummarizationSetBy = Automatic
+
+	column housing
+		dataType: string
+		lineageTag: 7fa935c1-5d9a-4766-b4a7-97363a3300eb
+		summarizeBy: none
+		sourceColumn: housing
+
+		annotation SummarizationSetBy = Automatic
+
+	column existing_credits
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b831fac-867f-4af3-a1c3-b2a6ed2b8263
+		summarizeBy: none
+		sourceColumn: existing_credits
+
+		annotation SummarizationSetBy = Automatic
+
+	column job
+		dataType: string
+		lineageTag: 32e0f70f-ae20-4161-b19f-f1963809b9d5
+		summarizeBy: none
+		sourceColumn: job
+		sortByColumn: job_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_dependents
+		dataType: int64
+		formatString: 0
+		lineageTag: 3beaac14-36c0-483e-bdee-d00c5195f1ce
+		summarizeBy: none
+		sourceColumn: num_dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column own_telephone
+		dataType: string
+		lineageTag: 665a044c-ba33-4c89-a2ed-7cb21f51e7b3
+		summarizeBy: none
+		sourceColumn: own_telephone
+
+		annotation SummarizationSetBy = Automatic
+
+	column foreign_worker
+		dataType: string
+		lineageTag: 69fd177f-3753-45f1-8b82-b72fd5ad73b3
+		summarizeBy: none
+		sourceColumn: foreign_worker
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk
+		dataType: string
+		lineageTag: 2bb43275-7250-4f30-82a5-4ed9bd524520
+		summarizeBy: none
+		sourceColumn: risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: 7859cfed-7487-489b-819d-f9f283a4a328
+		summarizeBy: none
+		sourceColumn: age_group
+		sortByColumn: age_group_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_binary
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 92897fc1-1625-4cf2-aef7-311f6eb53e9d
+		summarizeBy: none
+		sourceColumn: risk_binary
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cf7b031b-5880-4185-b191-747ba176d7dc
+		summarizeBy: none
+		sourceColumn: age_group_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column savings_status_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 190a5846-0a91-4c38-9c06-30458d4aa73b
+		summarizeBy: none
+		sourceColumn: savings_status_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column checking_status_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1622d41f-6b28-438d-a9a0-156d52a43d70
+		summarizeBy: none
+		sourceColumn: checking_status_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column employment_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 36582d3d-3192-4ef7-a866-3f5723372fdb
+		summarizeBy: none
+		sourceColumn: employment_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4cdc3605-5519-4bdb-8bfe-ad4435da52b4
+		summarizeBy: none
+		sourceColumn: job_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_band
+		dataType: string
+		lineageTag: 03f8b606-3c41-48d2-91a9-2f4fb95fcb57
+		summarizeBy: none
+		sourceColumn: amount_band
+		sortByColumn: amount_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_band
+		dataType: string
+		lineageTag: fccebf34-af1a-449d-b0f0-33eff2c36cd0
+		summarizeBy: none
+		sourceColumn: duration_band
+		sortByColumn: duration_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_band_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 28c2f6c4-b50b-4426-adc5-81791f87e7c4
+		summarizeBy: none
+		sourceColumn: amount_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_band_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e1e54cee-db18-44e8-8422-caccc16153e1
+		summarizeBy: none
+		sourceColumn: duration_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition german_credit_clean = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(
+				        File.Contents(#"Ruta datos" & "\silver\german_credit_clean.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"checking_status", type text},
+				        {"duration", Int64.Type},
+				        {"credit_history", type text},
+				        {"purpose", type text},
+				        {"credit_amount", Int64.Type},
+				        {"savings_status", type text},
+				        {"employment", type text},
+				        {"installment_commitment", Int64.Type},
+				        {"personal_status", type text},
+				        {"other_parties", type text},
+				        {"residence_since", Int64.Type},
+				        {"property_magnitude", type text},
+				        {"age", Int64.Type},
+				        {"other_payment_plans", type text},
+				        {"housing", type text},
+				        {"existing_credits", Int64.Type},
+				        {"job", type text},
+				        {"num_dependents", Int64.Type},
+				        {"own_telephone", type text},
+				        {"foreign_worker", type text},
+				        {"risk", type text},
+				        {"age_group", type text},
+				        {"risk_binary", Int64.Type}
+				        }, "en-US"),
+				    OrdenEdad = Table.AddColumn(Tipos, "age_group_order", each
+				        Record.FieldOrDefault(
+				            [#"18-25" = 1, #"26-35" = 2, #"36-50" = 3, #"51+" = 4],
+				            [age_group], 99), Int64.Type),
+				    OrdenAhorro = Table.AddColumn(OrdenEdad, "savings_status_order", each
+				        Record.FieldOrDefault(
+				            [#"< 100 DM" = 1, #"100-500 DM" = 2, #"500-1000 DM" = 3,
+				             #">= 1000 DM" = 4, #"no savings account / unknown" = 5],
+				            [savings_status], 99), Int64.Type),
+				    OrdenCorriente = Table.AddColumn(OrdenAhorro, "checking_status_order", each
+				        Record.FieldOrDefault(
+				            [#"< 0 DM" = 1, #"0-200 DM" = 2, #">= 200 DM" = 3,
+				             #"no checking account" = 4],
+				            [checking_status], 99), Int64.Type),
+				    OrdenEmpleo = Table.AddColumn(OrdenCorriente, "employment_order", each
+				        Record.FieldOrDefault(
+				            [#"unemployed" = 1, #"< 1 year" = 2, #"1-4 years" = 3,
+				             #"4-7 years" = 4, #">= 7 years" = 5],
+				            [employment], 99), Int64.Type),
+				    OrdenTrabajo = Table.AddColumn(OrdenEmpleo, "job_order", each
+				        Record.FieldOrDefault(
+				            [#"unemployed / unskilled non-resident" = 1,
+				             #"unskilled resident" = 2,
+				             #"skilled employee" = 3,
+				             #"management / highly qualified" = 4],
+				            [job], 99), Int64.Type),
+				    BandaMonto = Table.AddColumn(OrdenTrabajo, "amount_band", each
+				        if [credit_amount] <= 1364 then "1. Hasta 1.364 DM"
+				        else if [credit_amount] <= 2319 then "2. 1.365 - 2.319 DM"
+				        else if [credit_amount] <= 3972 then "3. 2.320 - 3.972 DM"
+				        else "4. Mas de 3.972 DM", type text),
+				    OrdenBandaMonto = Table.AddColumn(BandaMonto, "amount_band_order", each
+				        if [credit_amount] <= 1364 then 1
+				        else if [credit_amount] <= 2319 then 2
+				        else if [credit_amount] <= 3972 then 3
+				        else 4, Int64.Type),
+				    BandaPlazo = Table.AddColumn(OrdenBandaMonto, "duration_band", each
+				        if [duration] <= 12 then "1. Hasta 12 meses"
+				        else if [duration] <= 24 then "2. De 13 a 24 meses"
+				        else "3. Mas de 24 meses", type text),
+				    OrdenBandaPlazo = Table.AddColumn(BandaPlazo, "duration_band_order", each
+				        if [duration] <= 12 then 1
+				        else if [duration] <= 24 then 2
+				        else 3, Int64.Type)
+				in
+				    OrdenBandaPlazo
+
+	annotation PBI_ResultType = Table
+

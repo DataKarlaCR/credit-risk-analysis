@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "f1a2b3c4d5e6f7089e02",
+  "position": {
+    "x": 123,
+    "y": 143,
+    "z": 2,
+    "width": 900,
+    "height": 24,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cruce de cuentas de ahorro y corriente · perfiles de mayor exposición · Gold Q4–Q5",
+                    "textStyle": {
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

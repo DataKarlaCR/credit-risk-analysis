@@ -1,0 +1,79 @@
+table q2_duration_bins
+	isHidden
+	lineageTag: 9fa9bb2c-8e54-4bbe-ba93-90adf6c84f30
+
+	column min_duration
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ab28a95-b7f2-4156-bc33-922cc1c04599
+		summarizeBy: none
+		sourceColumn: min_duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_duration
+		dataType: int64
+		formatString: 0
+		lineageTag: ec605cdb-342d-4584-84c9-80caab6243af
+		summarizeBy: none
+		sourceColumn: max_duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column total
+		dataType: int64
+		formatString: 0
+		lineageTag: 638ff093-6d76-493f-ae22-2021f29aa2ab
+		summarizeBy: sum
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+	column defaults
+		dataType: int64
+		formatString: 0
+		lineageTag: ad47ed7a-c601-45a9-b5b9-4b351e8e9286
+		summarizeBy: sum
+		sourceColumn: defaults
+
+		annotation SummarizationSetBy = Automatic
+
+	column default_rate_pct
+		dataType: decimal
+		formatString: 0.00"%"
+		lineageTag: 2eeea84d-96a6-4c1f-ae35-dca497297dc0
+		summarizeBy: none
+		sourceColumn: default_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_band
+		dataType: string
+		lineageTag: bfb62b89-b87d-4db4-890c-06ed9a90ca49
+		summarizeBy: none
+		sourceColumn: duration_band
+
+		annotation SummarizationSetBy = Automatic
+
+	partition q2_duration_bins = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(
+				        File.Contents(#"Ruta datos" & "\gold\q2_duration_bins.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    PreTipos = Table.TransformColumnTypes(Encabezados, {{"defaults", type number}}, "en-US"),
+				    DefaultsEntero = Table.TransformColumns(PreTipos, {{"defaults", Int64.From, Int64.Type}}),
+				    Tipos = Table.TransformColumnTypes(DefaultsEntero, {
+				        {"duration_band", type text},
+				        {"min_duration", Int64.Type},
+				        {"max_duration", Int64.Type},
+				        {"total", Int64.Type},
+				        {"default_rate_pct", Currency.Type}
+				        }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

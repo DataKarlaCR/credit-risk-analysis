@@ -1,0 +1,5 @@
+expression 'Ruta datos' = "C:\Users\karla\OneDrive\Escritorio\Documentos\Proyectos Portafolio data\credit-risk-analysis\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 06f15081-3190-4fbf-81de-6073820f411d
+
+	annotation PBI_ResultType = Text
+

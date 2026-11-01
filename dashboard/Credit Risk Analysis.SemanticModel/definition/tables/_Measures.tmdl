@@ -1,0 +1,104 @@
+table _Measures
+	lineageTag: e1171f4d-68af-40f8-b114-cfaee1881f49
+
+	measure 'Total Clients' = COUNTROWS('german_credit_clean')
+		formatString: #,0
+		displayFolder: 01 Volumen
+		lineageTag: bfaefbbe-4a70-4096-a6a7-35523618e0a7
+
+	measure 'Bad Clients' = CALCULATE([Total Clients], 'german_credit_clean'[risk] = "bad")
+		formatString: #,0
+		displayFolder: 01 Volumen
+		lineageTag: c6a01a8d-9b5d-4742-a97e-2ab39dd2fe8a
+
+	measure 'Good Clients' = [Total Clients] - [Bad Clients]
+		formatString: #,0
+		displayFolder: 01 Volumen
+		lineageTag: 5d1b8566-7b81-412b-a4a9-2e19d700e8cf
+
+	measure 'Default Rate %' = DIVIDE([Bad Clients], [Total Clients])
+		formatString: 0.0%
+		displayFolder: 02 Riesgo
+		lineageTag: f540cf5b-7941-47bb-a9b9-7d53b21e4593
+
+	measure 'Total Credit Amount' = SUM('german_credit_clean'[credit_amount])
+		formatString: #,0
+		displayFolder: 03 Exposición
+		lineageTag: 84c61f81-adf2-4454-bdd5-2945dca8fe5d
+
+	measure 'Credit Amount at Risk' = CALCULATE([Total Credit Amount], 'german_credit_clean'[risk] = "bad")
+		formatString: #,0
+		displayFolder: 03 Exposición
+		lineageTag: e43ec553-dac2-45b9-b377-1a058e97f0ec
+
+	measure '% Amount at Risk' = DIVIDE([Credit Amount at Risk], [Total Credit Amount])
+		formatString: 0.0%
+		displayFolder: 03 Exposición
+		lineageTag: 63f3e007-6c80-4426-98e1-4a99a8a551c9
+
+	measure 'Avg Credit Amount' = AVERAGE('german_credit_clean'[credit_amount])
+		formatString: #,0
+		displayFolder: 03 Exposición
+		lineageTag: 5af79317-c5b9-4a0e-ae8d-6e58a0d8b337
+
+	measure 'Avg Credit Bad' = CALCULATE([Avg Credit Amount], 'german_credit_clean'[risk] = "bad")
+		formatString: #,0
+		displayFolder: 03 Exposición
+		lineageTag: 40ee062d-57c6-4ca3-be14-daf61921b200
+
+	measure 'Avg Credit Good' = CALCULATE([Avg Credit Amount], 'german_credit_clean'[risk] = "good")
+		formatString: #,0
+		displayFolder: 03 Exposición
+		lineageTag: 46be2225-0ea2-41f4-9624-85dc438b05bd
+
+	measure 'Avg Duration' = AVERAGE('german_credit_clean'[duration])
+		formatString: #,0.0
+		displayFolder: 04 Plazo
+		lineageTag: f59588eb-e947-4947-a64e-a0a09de361c1
+
+	measure 'Avg Duration Bad' = CALCULATE([Avg Duration], 'german_credit_clean'[risk] = "bad")
+		formatString: #,0.0
+		displayFolder: 04 Plazo
+		lineageTag: 65758593-10f0-4fe4-83b3-b689522cefd4
+
+	measure 'Avg Duration Good' = CALCULATE([Avg Duration], 'german_credit_clean'[risk] = "good")
+		formatString: #,0.0
+		displayFolder: 04 Plazo
+		lineageTag: 75decb28-0e0d-4108-9fca-3d53d6b3db37
+
+	measure 'Profile Rank' =
+			VAR Combos =
+			    FILTER(
+			        SUMMARIZE(
+			            ALLSELECTED('german_credit_clean'),
+			            'german_credit_clean'[age_group],
+			            'german_credit_clean'[job],
+			            'german_credit_clean'[purpose],
+			            'german_credit_clean'[savings_status]
+			        ),
+			        CALCULATE([Total Clients]) >= 5
+			    )
+			RETURN
+			    RANKX(Combos, CALCULATE([Default Rate %]), , DESC, Skip)
+		formatString: #,0
+		displayFolder: 05 Ranking
+		lineageTag: ca56a9e9-56d8-43d4-aa68-0407c650709d
+
+	measure 'Default Rate % (cartera)' = CALCULATE([Default Rate %], ALLSELECTED('german_credit_clean'))
+		formatString: 0.0%
+		displayFolder: 02 Riesgo
+		lineageTag: 442fcb5e-366f-432a-ad29-abe6c43fdc72
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: 2c5e1272-92b1-41ba-b57e-dad9dda25ace
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = {""}
+

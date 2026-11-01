@@ -1,0 +1,277 @@
+{
+  "name": "Credit Risk Analytics",
+  "dataColors": [
+    "#0B2545",
+    "#1B6FA8",
+    "#5B6B82",
+    "#8691A3",
+    "#13203A",
+    "#E8F1F8"
+  ],
+  "background": "#F3F5F8",
+  "foreground": "#13203A",
+  "tableAccent": "#1B6FA8",
+  "textClasses": {
+    "title": {
+      "fontSize": 15,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B2545"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Bold",
+      "color": "#5B6B82"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#5B6B82"
+    },
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B2545"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontSize": 15,
+            "fontFamily": "Segoe UI Semibold",
+            "fontColor": {
+              "solid": {
+                "color": "#0B2545"
+              }
+            },
+            "alignment": "left",
+            "background": {
+              "solid": {
+                "color": "#FFFFFF00"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "fontSize": 10,
+            "fontFamily": "Segoe UI",
+            "labelColor": {
+              "solid": {
+                "color": "#5B6B82"
+              }
+            },
+            "showAxisTitle": false,
+            "gridlineShow": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontSize": 10,
+            "fontFamily": "Segoe UI",
+            "labelColor": {
+              "solid": {
+                "color": "#5B6B82"
+              }
+            },
+            "showAxisTitle": false,
+            "gridlineColor": {
+              "solid": {
+                "color": "#E6E9EE"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "fontSize": 10,
+            "fontFamily": "Segoe UI",
+            "labelColor": {
+              "solid": {
+                "color": "#5B6B82"
+              }
+            },
+            "showTitle": false
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontSize": 11,
+            "fontFamily": "Segoe UI Bold",
+            "fontColor": {
+              "solid": {
+                "color": "#5B6B82"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#FFFFFF00"
+              }
+            },
+            "outline": "BottomOnly",
+            "outlineColor": {
+              "solid": {
+                "color": "#E6E9EE"
+              }
+            },
+            "outlineWeight": 2
+          }
+        ],
+        "values": [
+          {
+            "fontSize": 10,
+            "fontFamily": "Segoe UI",
+            "fontColor": {
+              "solid": {
+                "color": "#13203A"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#FFFFFF00"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#FFFFFF00"
+              }
+            },
+            "outline": "BottomOnly",
+            "outlineColor": {
+              "solid": {
+                "color": "#EEF0F3"
+              }
+            },
+            "outlineWeight": 1,
+            "bandedRowHeaders": false
+          }
+        ],
+        "grid": [
+          {
+            "gridVertical": false,
+            "gridHorizontal": true,
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#EEF0F3"
+              }
+            },
+            "gridHorizontalWeight": 1,
+            "outlineColor": {
+              "solid": {
+                "color": "#E6E9EE"
+              }
+            },
+            "outlineWeight": 0
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontSize": 11,
+            "fontFamily": "Segoe UI Bold",
+            "fontColor": {
+              "solid": {
+                "color": "#5B6B82"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#FFFFFF00"
+              }
+            },
+            "outline": "BottomOnly",
+            "outlineColor": {
+              "solid": {
+                "color": "#E6E9EE"
+              }
+            },
+            "outlineWeight": 2
+          }
+        ],
+        "rowHeaders": [
+          {
+            "fontSize": 10,
+            "fontFamily": "Segoe UI",
+            "fontColor": {
+              "solid": {
+                "color": "#13203A"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#FFFFFF00"
+              }
+            },
+            "outline": "None"
+          }
+        ],
+        "grid": [
+          {
+            "gridVertical": false,
+            "gridHorizontal": true,
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#EEF0F3"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#D7DCE4"
+              }
+            },
+            "radius": 8
+          }
+        ]
+      }
+    }
+  }
+}

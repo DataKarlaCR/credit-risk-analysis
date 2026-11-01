@@ -1,0 +1,78 @@
+table q2_amount_duration_by_risk
+	isHidden
+	lineageTag: 0103d670-bc6d-4cdb-b5a7-2ae260480f42
+
+	column risk
+		dataType: string
+		lineageTag: ca44450a-4b33-4289-87df-36870bd20081
+		summarizeBy: none
+		sourceColumn: risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_credit
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 1422329f-fcf9-4a74-bfe3-56f5a3b956e9
+		summarizeBy: none
+		sourceColumn: avg_credit
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_credit
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 6011ecf5-1bb0-4fb4-b7d7-921a9a4ba1c9
+		summarizeBy: none
+		sourceColumn: median_credit
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_duration
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 86e85c74-4bae-4e51-bf59-bd8a1926b588
+		summarizeBy: none
+		sourceColumn: avg_duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_duration
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 778f18a5-37ce-4494-a63c-4f8b2fa5ee47
+		summarizeBy: none
+		sourceColumn: median_duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column total
+		dataType: int64
+		formatString: 0
+		lineageTag: 365db8bb-42fb-4d42-a202-24e7043be8f6
+		summarizeBy: sum
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+	partition q2_amount_duration_by_risk = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(
+				        File.Contents(#"Ruta datos" & "\gold\q2_amount_duration_by_risk.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"risk", type text},
+				        {"avg_credit", Currency.Type},
+				        {"median_credit", Currency.Type},
+				        {"avg_duration", Currency.Type},
+				        {"median_duration", Currency.Type},
+				        {"total", Int64.Type}
+				        }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

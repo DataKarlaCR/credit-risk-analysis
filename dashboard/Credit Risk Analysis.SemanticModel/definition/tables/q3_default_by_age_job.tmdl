@@ -1,0 +1,68 @@
+table q3_default_by_age_job
+	isHidden
+	lineageTag: 9380c17b-c4e4-442b-a0f4-17ca8b79b2d2
+
+	column age_group
+		dataType: string
+		lineageTag: 39b268b7-436c-4cc2-b784-b5e5ee425ab9
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column job
+		dataType: string
+		lineageTag: 4baef59e-701e-4475-b30e-b0ed7a3def08
+		summarizeBy: none
+		sourceColumn: job
+
+		annotation SummarizationSetBy = Automatic
+
+	column total
+		dataType: int64
+		formatString: 0
+		lineageTag: a9ef49b3-67b1-4269-8874-92ca8e4713af
+		summarizeBy: sum
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+	column defaults
+		dataType: int64
+		formatString: 0
+		lineageTag: b61fbf4a-f015-4cb3-af57-20d175fbf61a
+		summarizeBy: sum
+		sourceColumn: defaults
+
+		annotation SummarizationSetBy = Automatic
+
+	column default_rate_pct
+		dataType: decimal
+		formatString: 0.00"%"
+		lineageTag: f7b16d1e-91d7-4d99-b9db-8d3d4ab4e376
+		summarizeBy: none
+		sourceColumn: default_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition q3_default_by_age_job = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(
+				        File.Contents(#"Ruta datos" & "\gold\q3_default_by_age_job.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    PreTipos = Table.TransformColumnTypes(Encabezados, {{"defaults", type number}}, "en-US"),
+				    DefaultsEntero = Table.TransformColumns(PreTipos, {{"defaults", Int64.From, Int64.Type}}),
+				    Tipos = Table.TransformColumnTypes(DefaultsEntero, {
+				        {"age_group", type text},
+				        {"job", type text},
+				        {"total", Int64.Type},
+				        {"default_rate_pct", Currency.Type}
+				        }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

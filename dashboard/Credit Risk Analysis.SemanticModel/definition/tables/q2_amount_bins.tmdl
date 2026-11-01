@@ -1,0 +1,80 @@
+table q2_amount_bins
+	isHidden
+	lineageTag: 31d43be8-5f5e-4581-af55-c9f12899b1e9
+
+	column quartile
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d9138ef-008a-482a-90d9-cc34a9fa96d2
+		summarizeBy: none
+		sourceColumn: quartile
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_amount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 97f6eb27-85a3-4764-94d3-e0318d503c7c
+		summarizeBy: none
+		sourceColumn: min_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_amount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4f9253ff-47a3-4720-aa7c-35aa002bcaf7
+		summarizeBy: none
+		sourceColumn: max_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column total
+		dataType: int64
+		formatString: 0
+		lineageTag: dd05a3ca-7cca-4957-b589-8bfd12e4f11b
+		summarizeBy: sum
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+	column defaults
+		dataType: int64
+		formatString: 0
+		lineageTag: a7b072a8-547e-42fb-8d47-d9fd0045904c
+		summarizeBy: sum
+		sourceColumn: defaults
+
+		annotation SummarizationSetBy = Automatic
+
+	column default_rate_pct
+		dataType: decimal
+		formatString: 0.00"%"
+		lineageTag: bf42becd-d4a2-48ca-9e16-5109f428d38e
+		summarizeBy: none
+		sourceColumn: default_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition q2_amount_bins = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(
+				        File.Contents(#"Ruta datos" & "\gold\q2_amount_bins.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    PreTipos = Table.TransformColumnTypes(Encabezados, {{"defaults", type number}}, "en-US"),
+				    DefaultsEntero = Table.TransformColumns(PreTipos, {{"defaults", Int64.From, Int64.Type}}),
+				    Tipos = Table.TransformColumnTypes(DefaultsEntero, {
+				        {"quartile", Int64.Type},
+				        {"min_amount", Int64.Type},
+				        {"max_amount", Int64.Type},
+				        {"total", Int64.Type},
+				        {"default_rate_pct", Currency.Type}
+				        }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

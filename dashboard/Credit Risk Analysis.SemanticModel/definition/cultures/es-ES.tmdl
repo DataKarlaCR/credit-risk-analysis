@@ -1,0 +1,74 @@
+cultureInfo es-ES
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "german_credit_clean.age_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "german_credit_clean",
+			          "ConceptualProperty": "age_group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "AGE GROUP": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "german_credit_clean.job": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "german_credit_clean",
+			          "ConceptualProperty": "job"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "JOB": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "german_credit_clean.purpose": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "german_credit_clean",
+			          "ConceptualProperty": "purpose"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PURPOSE": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

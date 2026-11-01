@@ -1,0 +1,5 @@
+# Normaliza los fines de linea a LF dentro del repositorio, sin importar el sistema
+# donde se generen los archivos. Sin esto, regenerar los CSV de Gold desde pandas en
+# Windows marca los 7 archivos como modificados aunque los datos sean identicos,
+# porque pandas escribe CRLF y el repositorio los tiene con LF.
+* text=auto

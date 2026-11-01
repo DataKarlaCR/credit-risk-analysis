@@ -1,0 +1,68 @@
+table q4_account_profile
+	isHidden
+	lineageTag: 3d295573-b2fe-4bf4-9b95-e3f124cfad88
+
+	column savings_status
+		dataType: string
+		lineageTag: a1a5970c-9e1c-4686-bf50-37393d239ef1
+		summarizeBy: none
+		sourceColumn: savings_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column checking_status
+		dataType: string
+		lineageTag: 9bbfc80d-89bf-456d-92a3-6a40a9ad11f4
+		summarizeBy: none
+		sourceColumn: checking_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column total
+		dataType: int64
+		formatString: 0
+		lineageTag: b98a6129-6ec5-4c4f-9a63-c999aa0227d3
+		summarizeBy: sum
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+	column defaults
+		dataType: int64
+		formatString: 0
+		lineageTag: 935ac467-1240-41d8-8f83-74476500e294
+		summarizeBy: sum
+		sourceColumn: defaults
+
+		annotation SummarizationSetBy = Automatic
+
+	column default_rate_pct
+		dataType: decimal
+		formatString: 0.00"%"
+		lineageTag: e82a0424-28b3-49b4-b722-51b8ac8da3c1
+		summarizeBy: none
+		sourceColumn: default_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition q4_account_profile = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(
+				        File.Contents(#"Ruta datos" & "\gold\q4_account_profile.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    PreTipos = Table.TransformColumnTypes(Encabezados, {{"defaults", type number}}, "en-US"),
+				    DefaultsEntero = Table.TransformColumns(PreTipos, {{"defaults", Int64.From, Int64.Type}}),
+				    Tipos = Table.TransformColumnTypes(DefaultsEntero, {
+				        {"savings_status", type text},
+				        {"checking_status", type text},
+				        {"total", Int64.Type},
+				        {"default_rate_pct", Currency.Type}
+				        }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -9,13 +9,13 @@ no savings account / unknown,< 0 DM,29,14.0,48.28
 500-1000 DM,>= 200 DM,4,1.0,25.0
 500-1000 DM,< 0 DM,8,2.0,25.0
 < 100 DM,>= 200 DM,41,10.0,24.39
-100-500 DM,>= 200 DM,5,1.0,20.0
 no savings account / unknown,>= 200 DM,10,2.0,20.0
+100-500 DM,>= 200 DM,5,1.0,20.0
 no savings account / unknown,0-200 DM,45,7.0,15.56
 < 100 DM,no checking account,191,26.0,13.61
 500-1000 DM,no checking account,40,5.0,12.5
 100-500 DM,no checking account,39,4.0,10.26
 no savings account / unknown,no checking account,99,9.0,9.09
 >= 1000 DM,no checking account,25,2.0,8.0
->= 1000 DM,< 0 DM,6,0.0,0.0
 >= 1000 DM,>= 200 DM,3,0.0,0.0
+>= 1000 DM,< 0 DM,6,0.0,0.0
