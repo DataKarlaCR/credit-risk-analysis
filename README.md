@@ -53,7 +53,7 @@ jupyter notebook
 
 Correr los notebooks en orden: `01_bronze_ingestion.ipynb` → `02_silver.ipynb` → `03_gold_analysis.ipynb`.
 
-## Dashboard (Fase 07)
+## Dashboard
 
 Tres páginas en Power BI, construidas sobre el dataset Silver y validadas contra las tablas Gold. El proyecto está en formato PBIP (TMDL + PBIR), así que el modelo y el reporte viven como archivos de texto versionables.
 
