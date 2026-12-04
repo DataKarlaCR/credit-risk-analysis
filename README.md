@@ -55,7 +55,7 @@ Correr los notebooks en orden: `01_bronze_ingestion.ipynb` → `02_silver.ipynb`
 
 ## Dashboard
 
-Tres páginas en Power BI, construidas sobre el dataset Silver y validadas contra las tablas Gold. El proyecto está en formato PBIP (TMDL + PBIR), así que el modelo y el reporte viven como archivos de texto versionables.
+Tres páginas en Power BI
 
 ![Executive Overview](images/dashboard_page1_executive_overview.png)
 
@@ -65,4 +65,4 @@ Tres páginas en Power BI, construidas sobre el dataset Silver y validadas contr
 
 ## Próximos pasos
 
-- **Fase 08-09** — Comunicación de insights y publicación final en GitHub/LinkedIn.
+- **Fase 08-09** — Comunicación de insights y publicación final en GitHub/LinkedIn.  
