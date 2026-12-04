@@ -87,6 +87,8 @@ Tres páginas en Power BI.
 
 ![High Risk Client Profiles](images/dashboard_page3_high_risk_profiles.png)
 
-## Próximos pasos
+## Posibles siguientes pasos
 
-- **Fase 08-09** — Comunicación de insights y publicación final en GitHub/LinkedIn.
+- Validar estos patrones contra datos crediticios costarricenses reales antes de usarlos para decisiones de negocio.
+- Entrenar un modelo predictivo supervisado (ej. un scorecard de crédito con regresión logística) con train/test split y métricas de performance como AUC o KS, en vez de depender solo de pruebas de significancia.
+- Sumar ingreso, historial de pagos y score crediticio externo (buró) para capturar mejor la capacidad de pago real del cliente.

@@ -89,6 +89,8 @@ Three pages in Power BI.
 
 ![High Risk Client Profiles](images/dashboard_page3_high_risk_profiles.png)
 
-## Next steps
+## Possible next steps
 
-- **Phase 08-09** — Insight communication and final publication on GitHub/LinkedIn.
+- Validate these patterns against real Costa Rican credit data before using them for business decisions.
+- Train a supervised predictive model (e.g. a logistic regression credit scorecard) with a train/test split and performance metrics such as AUC or KS, instead of relying only on significance tests.
+- Add income, payment history, and external credit score (bureau) data to better capture the client's true repayment capacity.
