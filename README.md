@@ -81,7 +81,7 @@ Run the notebooks in order: `01_bronze_ingestion.ipynb` â†’ `02_silver.ipynb` â†
 
 ## Dashboard
 
-Three pages in Power BI, built on the Silver dataset and validated against the Gold tables. The project is in PBIP format (TMDL + PBIR), so the model and the report live as version-controllable text files.
+Three pages in Power BI.
 
 ![Executive Overview](images/dashboard_page1_executive_overview.png)
 
