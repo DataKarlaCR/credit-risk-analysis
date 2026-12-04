@@ -28,7 +28,7 @@ data/
 | # | Pregunta | Hallazgo principal | Prueba estadística |
 |---|---|---|---|
 | **Q1** | ¿Qué propósitos de crédito concentran la mayor tasa de incumplimiento? | `education` tiene la tasa más alta (44.0%) | Chi-cuadrado, p=0.0001 |
-| **Q2** | ¿Cómo varían monto y duración del crédito por nivel de riesgo? | La duración es el predictor más fuerte y lineal (21.17% → 29.68% → 44.35% por banda); el monto tiene un patrón en U, no lineal | t-test + Mann-Whitney U (robustez ante outliers) |
+| **Q2** | ¿Cómo varían monto y duración del crédito por nivel de riesgo? | La duración es el predictor más fuerte, con un patrón monótono creciente pero escalonado, no lineal (21.17% hasta 12 meses → 29.68% de 13 a 24 meses → 44.35% más de 24 meses); 24 meses es el umbral accionable donde el riesgo se dispara. El monto tiene un patrón en U, tampoco lineal | t-test + Mann-Whitney U (robustez ante outliers) |
 | **Q3** | ¿Qué grupos de edad y empleo presentan mayor riesgo? | La edad es el único eje demográfico con poder predictivo real (p=0.0002); el empleo no mostró asociación significativa (p=0.5966) | Chi-cuadrado |
 | **Q4** | ¿Qué perfil de cuentas bancarias caracteriza al cliente de mayor riesgo? | Poco ahorro (`< 100 DM`) + cuenta corriente en negativo = 52.05% de default (n=219) | Chi-cuadrado (univariado y combinado) |
 | **Q5** | ¿Qué combinación de factores describe al cliente de mayor riesgo? | 26-35 años, empleado calificado, crédito para auto nuevo, ahorro < 100 DM → 50% de default (n=28) | Prueba binomial exacta contra el baseline del portafolio |
